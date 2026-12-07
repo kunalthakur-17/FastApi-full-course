@@ -1,7 +1,7 @@
 with virual dom commands :-
 
 1:- create virtual dom :-  python -m venv venv
-2:- activate virtual dom :- venv/script/activate
+2:- activate virtual dom :- venv/Script/activate
 3:- install uvicorn :- python -m pip install fastapi uvicorn
 after creating main.py file run server 
  from fastapi import FastAPI
