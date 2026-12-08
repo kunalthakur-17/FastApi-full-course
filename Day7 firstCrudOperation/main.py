@@ -33,3 +33,25 @@ def getTodoId(id: int):
     return {"error": "Todo not found"}
 
 
+@app.put("/todos/{id}")
+def update_todo(id: int, updated_todo: Todo):
+
+    for index, todo in enumerate(todos):
+        if todo.id == id:
+            todos[index] = updated_todo
+
+            return {
+                "message": "Task Updated",
+                "data": updated_todo
+            }
+
+    return {"message": "ID not found"}
+
+
+@app.delete("/todos/{id}")
+def deleteTodo(id: int):
+    for index, todo in enumerate(todos):
+        if todo.id == id:
+            todos.pop(index)
+            return {"message": "Data deleted"}
+    return {"message": "ID not found"}
