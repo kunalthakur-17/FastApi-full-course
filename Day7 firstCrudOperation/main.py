@@ -2,41 +2,34 @@ from fastapi import FastAPI
 from pydantic import BaseModel;
 
 app = FastAPI()
+todos = []
 
-@app.get("/")
-def home():
-    return {"message": "Hello Kunal, Welcome to FastAPI!"}
+class Todo(BaseModel):
+    id: int
+    title: str
+    Subject: str
+    completed: bool
 
-class User(BaseModel):
-    name:str
-    age: int
-    email:str
-
-@app.post("/create-user")
-
-def crate_user(user: User):
+@app.post("/todos")
+def createTodo(todo: Todo):
+    todos.append(todo)
     return {
-        "message" : "User Created sucssFully",
-        "user" : user
+        "message": "Todo create",
+        "data": todo
     }
 
-class contracterAddress(BaseModel):
-    city: str
-    pinCode:int
-    state:str
-
-
-class ContractorDetails(BaseModel):
-    name: str
-    age: int
-    salary:int
-    work: str
-    address :contracterAddress
-
-
-@app.post("/createContractor")
-def create_contractor(details: ContractorDetails):
+@app.get("/todos")
+def getTodos():
     return {
-        "message": "User created successfully",
-        "detail": details
+        "message": "Get all todos",
+        "data": todos
     }
+
+@app.get("/todos/{id}")
+def getTodoId(id: int):
+    for todo in todos:
+        if todo.id == id:
+            return todo
+    return {"error": "Todo not found"}
+
+
